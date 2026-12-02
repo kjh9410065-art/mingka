@@ -2,7 +2,12 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>자동차 구매·장기렌트·리스 총비용 비교 | 밍카</title><meta name="description" content="초기비용, 월 납입액, 계약기간, 종료 시 잔존가치를 입력해 자동차 구매·장기렌트·리스의 예상 총비용을 비교하세요.">
 <link rel="canonical" href="https://mingka.tcflick.com/total-cost-compare.html">
-<style>*{box-sizing:border-box}body{margin:0;background:#f6f5fc;color:#252339;font-family:system-ui,"Noto Sans KR",sans-serif;line-height:1.6}main{max-width:950px;margin:auto;padding:24px 18px 70px}h1{font-size:clamp(25px,5vw,36px)}.panel{background:#fff;border:1px solid #e5e1f3;border-radius:18px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}label{display:block;font-weight:700;font-size:14px;margin:12px 0}input{display:block;width:100%;padding:12px;border:1px solid #cfc9e4;border-radius:9px;font:inherit;margin-top:5px}button,a.link{display:inline-block;background:#7567e8;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer}.result{font-size:20px;font-weight:800;color:#5b4ac8}.note{font-size:13px;color:#666078}.error{color:#b42318}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #eee;text-align:left}@media(max-width:680px){.grid{grid-template-columns:1fr}}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f5fc;color:#252339;font-family:system-ui,"Noto Sans KR",sans-serif;line-height:1.6}main{max-width:950px;margin:auto;padding:24px 18px 70px}h1{font-size:clamp(25px,5vw,36px)}.panel{background:#fff;border:1px solid #e5e1f3;border-radius:18px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}label{display:block;font-weight:700;font-size:14px;margin:12px 0}input{display:block;width:100%;padding:12px;border:1px solid #cfc9e4;border-radius:9px;font:inherit;margin-top:5px}button,a.link{display:inline-block;background:#7567e8;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer}.result{font-size:20px;font-weight:800;color:#5b4ac8}.note{font-size:13px;color:#666078}.error{color:#b42318}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #eee;text-align:left}.scenario-actions{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:16px}.scenario-actions label{margin:0;flex:1;min-width:210px}.scenario-actions button{min-height:48px}.scenario-actions button.secondary,.scenario-btn{background:#edeafc;color:#5140b9}
+.scenario-list{display:grid;gap:11px}.scenario-item{border:1px solid #e5e1f3;border-radius:13px;padding:14px;background:#fcfbff}.scenario-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.scenario-top strong{font-size:15px}.scenario-top small{display:block;color:#666078;font-size:12px}.scenario-buttons{display:flex;gap:6px;flex-wrap:wrap}.scenario-btn{border:0;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.scenario-bars{display:grid;gap:6px;margin-top:12px}.scenario-bar-row{display:grid;grid-template-columns:75px 1fr 106px;align-items:center;gap:8px;font-size:12px}.scenario-track{background:#eeeaf8;border-radius:8px;height:10px;overflow:hidden}.scenario-fill{height:100%;border-radius:8px;background:#8b7cef}.scenario-bar-row:last-child .scenario-fill{background:#b1a2eb}.scenario-bar-row:nth-child(2) .scenario-fill{background:#6054c9}
+.scenario-bar-row output{text-align:right;font-variant-numeric:tabular-nums}.scenario-empty{color:#666078;font-size:13px;padding:14px;background:#f6f5fc;border-radius:10px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.scenario-bar-row{grid-template-columns:58px 1fr 92px}.scenario-item{padding:12px}.scenario-top{flex-direction:column;align-items:flex-start}.scenario-actions button{width:100%}}
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6943939077344765" crossorigin="anonymous"></script>
 </head><body><main><a href="/" style="color:#7567e8">← 밍카 홈</a><h1>구매 · 장기렌트 · 리스 총비용 비교</h1><p>세 가지 이용 방식의 예상 지출을 같은 기간으로 비교합니다. 계약 조건에 따라 실제 금액은 달라질 수 있습니다.</p>
 <div class="panel"><label>비교 기간 (개월)<input id="months" type="number" min="1" max="240" value="48"></label><div class="grid">
@@ -11,10 +16,74 @@
 <section><h2>리스</h2><label>초기비용 중 돌려받지 못하는 금액 (원)<input id="leaseInitial" type="number" min="0" value="0"></label><label>월 리스료 (원)<input id="leaseMonthly" type="number" min="0" value="500000"></label><label>보험·세금·유지비 등 추가 지출 (원)<input id="leaseExtra" type="number" min="0" value="5000000"></label></section></div>
 <button id="calc" type="button">총비용 계산</button><p id="error" class="error" role="alert"></p></div>
 <div class="panel"><h2>예상 비교 결과</h2><table><thead><tr><th>방식</th><th>기간 총비용</th><th>월평균</th></tr></thead><tbody id="results"></tbody></table><p id="best" class="result"></p><p class="note">구매: 구매가 + 취득·등록비 + 유지비 − 매각가. 렌트·리스: 반환되지 않는 초기비용 + 월 납입금 × 개월 수 + 추가 지출. 보증금 등 돌려받는 금액은 초기비용에 포함하지 않습니다. 이자, 세금공제, 중도해지 위약금, 주행거리 초과금, 잔존가치 인수비 등은 입력한 경우에만 반영됩니다. 단순 비교이며 금융·세무 상담이 아닙니다.</p></div>
+<section class="panel" aria-labelledby="scenario-title">
+<h2 id="scenario-title">내 조건 시나리오 비교</h2>
+<p class="note">여러 차량 이용 조건을 최대 6개까지 저장하고, 구매·렌트·리스의 예상 지출을 한 화면에서 비교합니다. 입력값은 이 브라우저에만 저장됩니다.</p>
+<div class="scenario-actions">
+<label for="scenario-name">시나리오 이름<input id="scenario-name" type="text" maxlength="40" placeholder="예: 48개월·보증금 없는 렌트"></label>
+<button id="scenario-save" type="button">현재 조건 저장</button>
+<button id="scenario-csv" type="button" class="secondary">비교 결과 CSV</button>
+</div>
+<p id="scenario-status" class="note" role="status" aria-live="polite">저장된 시나리오가 없으면 위의 조건을 입력하고 저장하세요.</p>
+<div id="scenario-list" class="scenario-list"></div>
+<p class="note">서로 다른 비교 기간의 총비용은 직접 비교하기 어렵습니다. 각 시나리오에 표시되는 월평균도 함께 확인하세요. 보증금처럼 반환되는 금액은 비용에서 제외합니다.</p>
+</section>
 </main><script>
+// 차량 이용 방식별 총비용 계산과 시나리오 저장은 사용자 브라우저에서만 처리합니다.
 const ids=['months','buyPrice','buyFee','buyMaintain','resale','rentInitial','rentMonthly','rentExtra','leaseInitial','leaseMonthly','leaseExtra'];
+const $=id=>document.getElementById(id);
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
-function calculate(){const v=Object.fromEntries(ids.map(id=>[id,Number(document.getElementById(id).value)]));const error=document.getElementById('error');error.textContent='';if(ids.some(id=>!document.getElementById(id).value.trim()||!Number.isFinite(v[id])||v[id]<0)||!Number.isInteger(v.months)||v.months<1||v.months>240){error.textContent='모든 금액은 0 이상의 숫자, 기간은 1~240개월의 정수로 입력하세요.';return}if(v.resale>v.buyPrice){error.textContent='예상 매각가는 구매가를 초과할 수 없습니다.';return}
-const rows=[['직접 구매',v.buyPrice+v.buyFee+v.buyMaintain-v.resale],['장기렌트',v.rentInitial+v.rentMonthly*v.months+v.rentExtra],['리스',v.leaseInitial+v.leaseMonthly*v.months+v.leaseExtra]];document.getElementById('results').innerHTML=rows.map(([name,cost])=>'<tr><th>'+name+'</th><td>'+won(cost)+'</td><td>'+won(cost/v.months)+'</td></tr>').join('');const best=rows.reduce((a,b)=>a[1]<=b[1]?a:b);document.getElementById('best').textContent='입력 조건에서 예상 지출 최소: '+best[0]+' ('+won(best[1])+')'}
-document.getElementById('calc').addEventListener('click',calculate);calculate();
+const currentValues=()=>Object.fromEntries(ids.map(id=>[id,Number($(id).value)]));
+function validate(v){
+ if(ids.some(id=>!$(id).value.trim()||!Number.isFinite(v[id])||v[id]<0)||!Number.isInteger(v.months)||v.months<1||v.months>240)return '모든 금액은 0 이상의 숫자, 기간은 1~240개월의 정수로 입력하세요.';
+ if(v.resale>v.buyPrice)return '예상 매각가는 구매가를 초과할 수 없습니다.';
+ return '';
+}
+const rowsFor=v=>[['직접 구매',v.buyPrice+v.buyFee+v.buyMaintain-v.resale],['장기렌트',v.rentInitial+v.rentMonthly*v.months+v.rentExtra],['리스',v.leaseInitial+v.leaseMonthly*v.months+v.leaseExtra]];
+function calculate(){
+ const v=currentValues(),error=validate(v);$('error').textContent=error;
+ if(error)return null;
+ const rows=rowsFor(v);
+ $('results').innerHTML=rows.map(([name,cost])=>'<tr><th>'+name+'</th><td>'+won(cost)+'</td><td>'+won(cost/v.months)+'</td></tr>').join('');
+ const best=rows.reduce((a,b)=>a[1]<=b[1]?a:b);
+ $('best').textContent='입력 조건에서 예상 지출 최소: '+best[0]+' ('+won(best[1])+')';
+ return {v,rows};
+}
+$('calc').addEventListener('click',calculate);
+const scenarioKey='mingka-total-cost-scenarios-v1';
+let saved=[];
+try{const arr=JSON.parse(localStorage.getItem(scenarioKey)||'[]');if(Array.isArray(arr))saved=arr.filter(x=>x&&typeof x.name==='string'&&x.v&&ids.every(k=>Number.isFinite(x.v[k])&&x.v[k]>=0)&&Number.isInteger(x.v.months)&&x.v.months>=1&&x.v.months<=240&&x.v.resale<=x.v.buyPrice).slice(0,6)}catch{}
+const say=text=>{$('scenario-status').textContent=text};
+function persist(){try{localStorage.setItem(scenarioKey,JSON.stringify(saved));return true}catch{say('브라우저 저장에 실패했습니다. 이 페이지를 닫으면 저장 내용이 유지되지 않을 수 있습니다.');return false}}
+function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function showScenarios(){
+ const host=$('scenario-list');host.replaceChildren();
+ if(!saved.length){host.append(element('div','scenario-empty','아직 저장한 시나리오가 없습니다.'));return}
+ for(const [i,item] of saved.entries()){
+  const panel=element('article','scenario-item'),top=element('div','scenario-top'),title=element('div');
+  title.append(element('strong','',item.name),element('small','',item.v.months+'개월 기준 · 입력 조건 저장본'));
+  const buttons=element('div','scenario-buttons'),load=element('button','scenario-btn','불러오기'),del=element('button','scenario-btn','삭제');
+  load.type=del.type='button';load.addEventListener('click',()=>{for(const key of ids)$(key).value=item.v[key];$('scenario-name').value=item.name;calculate();say('「'+item.name+'」 조건을 불러왔습니다.');window.scrollTo({top:0,behavior:'smooth'})});
+  del.addEventListener('click',()=>{saved.splice(i,1);persist();showScenarios();say('시나리오를 삭제했습니다.')});
+  buttons.append(load,del);top.append(title,buttons);panel.append(top);
+  const bars=element('div','scenario-bars'),rows=rowsFor(item.v),max=Math.max(1,...rows.map(x=>x[1]));
+  for(const [name,cost] of rows){const line=element('div','scenario-bar-row'),track=element('span','scenario-track'),fill=element('span','scenario-fill'),label=element('span','',name),output=element('output','',won(cost));fill.style.width=Math.round(cost/max*100)+'%';track.append(fill);line.append(label,track,output);bars.append(line)}
+  panel.append(bars,element('p','note','월평균: '+rows.map(([name,cost])=>name+' '+won(cost/item.v.months)).join(' · ')));host.append(panel);
+ }
+}
+$('scenario-save').addEventListener('click',()=>{
+ const result=calculate();if(!result){say('현재 입력값에 오류가 있습니다. 수정 후 다시 저장하세요.');return}
+ const name=$('scenario-name').value.trim().slice(0,40)||'시나리오 '+(saved.length+1);
+ if(saved.length>=6){say('시나리오는 최대 6개입니다. 기존 항목을 삭제한 후 추가하세요.');return}
+ saved.push({name,v:result.v});persist();showScenarios();say('「'+name+'」 조건을 저장했습니다.');
+});
+$('scenario-csv').addEventListener('click',()=>{
+ if(!saved.length){say('CSV를 만들려면 시나리오를 먼저 저장하세요.');return}
+ const escapeCsv=value=>'"'+String(value).replace(/"/g,'""')+'"';
+ const lines=[['시나리오','개월','구매 총비용','장기렌트 총비용','리스 총비용','구매 월평균','렌트 월평균','리스 월평균'].map(escapeCsv).join(',')];
+ for(const item of saved){const r=rowsFor(item.v).map(x=>Math.round(x[1]));lines.push([item.name,item.v.months,...r,...r.map(n=>Math.round(n/item.v.months))].map(escapeCsv).join(','))}
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='MINGKA-시나리오-비교.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ say(saved.length+'개 조건의 CSV 파일을 생성했습니다.');
+});
+calculate();showScenarios();
 </script></body></html>
